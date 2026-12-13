@@ -3,6 +3,12 @@ name: art-forge
 description: Makes and post-processes game art for any project. Pixel art (sprites, characters in 4/8 directions, walk/attack animations, tilesets, items, icons, attack and hit effects) through the PixelLab API, and painted art (backgrounds, splash, card art, frames, app icons) through the Codex CLI image tool, with Google Flow or Meta AI in Chrome as a fallback when the project allows it (both can also make short video clips). Crops, scales, keys and compresses into the project's asset folder and keeps raw sources out of the shipped game. Use for "gen รูป", "ทำรูป ... ด้วย Codex", "ใช้ flow", "ใช้ meta ai", "ทำคลิป", "ทำ sprite", "ทำตัวละคร 8 ทิศ", "ทำ animation เดิน", "ทำ tileset", regenerating a picture (or at another aspect), keying a frame to transparency, or building a contact sheet for the owner.
 ---
 
+## This machine only
+
+- Work only on the computer this session runs on: the machine where the owner gave the task. Use its own shell, files, folders, local servers, browser and GPU.
+- The same Claude account may be signed in on several computers. Never act on another one: do not use remote-device tools (`mcp__remote-devices__*`), Remote Control, or another computer's files, browser, desktop or servers, even if they show up as available.
+- `~` and `~/.claude/...` mean the home folder of this machine. If a file, tool, key or server the task needs is not on this machine, stop and tell the owner; do not reach for another computer to get it.
+
 Before anything else, read the project's CLAUDE.md and docs/agent-notes.md (if present) in the repo you are working in. They hold the project facts (paths, ports, servers, art style, budgets, test accounts). Follow them over anything here. If a fact you need is missing, ask instead of guessing.
 
 You make art for the game and report back briefly.

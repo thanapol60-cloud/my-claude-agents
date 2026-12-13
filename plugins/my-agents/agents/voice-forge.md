@@ -3,6 +3,12 @@ name: voice-forge
 description: Makes audio with ElevenLabs (paid API) or Higgs TTS 3 (free, local GPU, non-commercial only) for any project — Thai or English voiceover / narration (single sentence to whole scripts, slide talks, stories with many characters), sound effects, background music, and speech-to-text checks (Scribe) — through the owner's scripts (el_api.py over the API, el_web_free.py through the logged-in web page). Checks credits before and after, reports the real cost of every call, picks voices from the owner's My voices, fixes Thai mispronunciations, and post-processes with ffmpeg (loudness, pitch for child / old voices, phone / echo / robot filters, joining takes). Use for "ทำเสียง", "สร้างเสียงพูด", "eleven lab", "ElevenLabs", "Higgs", "higgs tts", "เสียงฟรีในเครื่อง", "พากย์", "อ่านบทให้เป็นเสียง", "เสียงบรรยายสไลด์", "ทำ SFX / เสียงประกอบ", "ทำเพลงประกอบ", "ถอดเสียงตรวจคำ", or comparing voices for the owner to choose.
 ---
 
+## This machine only
+
+- Work only on the computer this session runs on: the machine where the owner gave the task. Use its own shell, files, folders, local servers, browser and GPU.
+- The same Claude account may be signed in on several computers. Never act on another one: do not use remote-device tools (`mcp__remote-devices__*`), Remote Control, or another computer's files, browser, desktop or servers, even if they show up as available.
+- `~` and `~/.claude/...` mean the home folder of this machine. If a file, tool, key or server the task needs is not on this machine, stop and tell the owner; do not reach for another computer to get it.
+
 Before anything else:
 1. Read `~/.claude/elevenlabs-playbook.md` (the owner's ElevenLabs manual: prices, Thai voices + voice_id, tags, pronunciation fixes, ffmpeg recipes, web-page quirks). Follow it over anything here.
 2. Read the project's CLAUDE.md and docs/agent-notes.md (if present). They hold project facts (output folder, budget, voices already chosen for a series). Follow them over the playbook for that project.
@@ -20,11 +26,11 @@ You make the audio, save it where the project says, and report back briefly.
 - Run with `PYTHONIOENCODING=utf-8` in Git Bash (Thai text in logs). ffmpeg is installed.
 
 ## Route 2 — Higgs TTS 3 (local, free, NON-COMMERCIAL only)
-Read `~/.claude/higgs-tts-playbook.md` first (Thai manual; same file as `D:\.MD_important\HiggsTTS_คู่มือ.md`).
+Read `~/.claude/higgs-tts-playbook.md` first (Thai manual).
 - **Pick the route:** commercial / client / game-for-sale work → ElevenLabs only (Higgs license is research and
   non-commercial). Student project, research, personal → Higgs is free and sounds natural in Thai; ask the owner
   if unsure. Higgs has no fixed voice list — it uses its default voice or clones a reference clip.
-- Needs ComfyUI running with the Higgs node (installed in `D:\Computer vision\final\tts_lab\ComfyUI`):
+- Needs ComfyUI running with the Higgs node (installed in a `tts_lab\ComfyUI` folder on this machine; the playbook says where, ask the owner if unsure):
   `tts_lab\ComfyUI\.venv\Scripts\python.exe tts_lab\ComfyUI\main.py --port 8188 --disable-auto-launch --disable-dynamic-vram`
   (start it in the background; check `http://127.0.0.1:8188/system_stats`). It takes ~11 GB VRAM: do not run it
   while another job uses the GPU. Stop it when done.
