@@ -46,10 +46,10 @@ Every error starts with a code in brackets. Report the code and its advice word 
 | Code | Meaning | What to do |
 |---|---|---|
 | `SIGN_IN_NEEDED` | Google sign-in expired or was refused (also when sign-in hangs > 90 s) | Stop. Tell the owner to run `& "C:\Users\User\mcp-servers\gemini-app\login.ps1"`, sign in, open Gemini, close that window |
-| `PROFILE_BUSY` | the login Chrome window is still open | Ask the owner to close it, then retry once |
+| `PROFILE_BUSY` | the login Chrome window is still open, or another Claude session held the profile for 3 minutes | Ask the owner to close the login window if open; otherwise retry once a minute later |
 | `GOOGLE_CHANGED` | **Google changed the web app and gemini-webapi no longer understands it** | Stop using Route 1 for this task. Tell the owner (they want to know). Use Route 2 for the job if it matters. A fix is a reviewed library update, which the owner decides |
 | `IMAGE_DOWNLOAD_FAILED` | picture was made but its link was refused | Tell the owner; Google may have changed image links. Route 2 can download it from the app |
-| `IMAGE_NOT_RETURNED` | answer had no picture | Reword once ("Generate an image of ..."), then report |
+| `IMAGE_NOT_RETURNED` | answer had no picture | Call `status` first (must be 1000 / PRO; if not, it is a sign-in problem). Then reword once, then report |
 | `MODEL_INVALID` | unknown model name | Call `list_models`, pick a listed one |
 | `QUOTA_EXHAUSTED` | Pro quota for that model is used up | Stop; report the reset time from `usage`. Suggest antigravity-pilot only if the owner wants to spend Antigravity quota instead |
 | `IP_BLOCKED` | Google temporarily blocked this IP | Stop for hours; report |
@@ -57,7 +57,12 @@ Every error starts with a code in brackets. Report the code and its advice word 
 | `BAD_FOLDER` | refused save folder | Choose a project folder |
 | `UNKNOWN` | anything else | Report the detail line |
 
-Known history: gemini-webapi's own image download got HTTP 403 on 2026-12-17, so the server downloads pictures through the dedicated profile instead; only 1PSID + 1PSIDTS cookies gave 401 and a hang, so the server passes the whole google.com cookie set.
+Known history (2026-12-17):
+- gemini-webapi's own image download got HTTP 403, so the server downloads pictures through the dedicated profile instead.
+- Only 1PSID + 1PSIDTS cookies gave 401 and a hang, so the server passes the whole google.com cookie set.
+- Every Claude session and the Chat tab start their own copy of the server (4 ran at once). With the library's auto-refresh on, each copy rotated the Google cookies by itself and the sign-in broke: account status 1016, and `generate_image` answered "Are you signed in? ... can't create images" (it came back as IMAGE_NOT_RETURNED, and `status` wrongly said OK). Fixed: library auto-refresh is OFF; only Chrome refreshes the cookies (the server opens Gemini headless in the dedicated profile when it signs in, and at least every 15 minutes); one server at a time may open the profile (lock file in `private/`); `status` now checks the account status number and prints `plan=PRO`; a "not signed in" picture reply is reported as SIGN_IN_NEEDED. After such a break the next call usually signs in again by itself; run `login.ps1` only if SIGN_IN_NEEDED stays.
+- `status` must say `account_status=1000, plan=PRO`. Anything else is not fine: 1016 = cookies expired, 1040/1042 = new terms to accept (the owner does that, never you), 1014/1060 = region or temporary block.
+- If several sessions make pictures at once, a call may wait up to 3 minutes for the profile, then say PROFILE_BUSY: retry once later.
 
 ## Route 2 — Gemini web app in the owner's Chrome
 For what Route 1 cannot do (video, music, Deep Research, Notebook, Canvas, uploading files, Gems) or when Route 1 reports `GOOGLE_CHANGED`. Same Pro quota. It costs much more Claude quota than Route 1 (screenshots and clicks), so prefer page text over screenshots and use scale 0.5 when you must look.
