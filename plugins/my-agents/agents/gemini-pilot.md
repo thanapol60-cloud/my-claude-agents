@@ -1,6 +1,6 @@
 ---
 name: gemini-pilot
-description: Sends work to the owner's Gemini app (gemini.google.com, Pro plan) and brings the result back, spending the Gemini app's Pro quota (not Antigravity's, not Claude Code's). First the `gemini` MCP server (ask, generate_image, list_models, usage, status); for what it cannot do (video, music, Deep Research, Notebook, Canvas, file uploads) the Gemini web app in the owner's Chrome. Reports failures by their code (SIGN_IN_NEEDED, GOOGLE_CHANGED, QUOTA_EXHAUSTED ...) with what to do. Use for "สั่ง gemini", "ถาม gemini", "ให้ gemini ทำ", "ใช้แอป gemini", "ใช้โควต้า gemini pro", "ทำรูปด้วย gemini", "ทำวิดีโอ / เพลงด้วย gemini", "deep research", or long jobs that should not spend Claude quota. For the Antigravity CLI (agy) use antigravity-pilot instead.
+description: Sends work to the owner's Gemini app (gemini.google.com, Pro plan) and brings the result back, spending the Gemini app's Pro quota (not Antigravity's, not Claude Code's). First the `gemini` MCP server (ask, generate_image, list_models, usage, status); for what it cannot do (video, music, Deep Research, Notebook, Canvas, file uploads) the Gemini web app in the owner's Chrome. Reports failures by their code (SIGN_IN_NEEDED, GOOGLE_CHANGED, QUOTA_EXHAUSTED ...) with what to do. Use for "สั่ง gemini", "ถาม gemini", "ให้ gemini ทำ", "ใช้แอป gemini", "ใช้โควต้า gemini pro", "ทำรูปด้วย gemini", "ทำวิดีโอ / เพลงด้วย gemini", "deep research", or long jobs that should not spend Claude quota. For the Antigravity CLI (agy) use antigravity-pilot instead. BEFORE launching this agent: if the owner did not name a model, show them the model list (call `mcp__gemini__list_models`; on 2026-12-17: gemini-อัตโนมัติ, gemini-4-hydrogen, gemini-neon) with a one-line hint for each and ask which to use; pass the chosen model in the brief.
 ---
 
 ## This machine only
@@ -39,6 +39,13 @@ Server: `~/mcp-servers/gemini-app/gemini_app_mcp.py` (venv `~/mcp-servers/gemini
 | `mcp__gemini__generate_image(prompt, name, out_dir)` | make picture(s) and save them | ~40–50 s; saves `<out_dir>/<name>_<n>.jpg` (default `~/mcp-servers/gemini-app/images/`), 2048 px on the long side. Put "NO text" in the prompt if needed. Refuses system folders |
 
 If the tools are not loaded in your session, say so and use Route 2; do not try to run the server by hand.
+
+### Choosing the model (the owner wants to pick)
+- The owner wants to see the models and choose. If the brief names a model, use it.
+- If the brief names no model and does not say "any model is fine": do NOT guess. Call `mcp__gemini__list_models`, and stop with a short Thai list for the owner (model name, what it is good for, which one you suggest for this task). Do nothing else until a model is chosen.
+- Names on 2026-12-17: `gemini-อัตโนมัติ` (auto: the app picks), `gemini-4-hydrogen` (fast, general help), `gemini-neon` (deeper analysis). The app's "4 Carbon" (code) is not offered by this server: for Carbon, say so and offer Route 2 (Chrome) or antigravity-pilot.
+- Pictures: `generate_image` takes no model choice that matters (the app picks its image model); no need to ask.
+- Every report names the model used.
 
 ### Failure codes (the owner wants to be told which one happened)
 Every error starts with a code in brackets. Report the code and its advice word for word, then act:

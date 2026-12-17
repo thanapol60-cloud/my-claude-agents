@@ -1,6 +1,6 @@
 ---
 name: antigravity-pilot
-description: Sends work to the models inside Google Antigravity through its CLI `agy` and brings the result back. Spends the owner's Antigravity quota, not the Gemini app's and not Claude Code's. Models: Gemini 4 Hydrogen / Neon / Carbon, Orchestrator, Claude Opus 5.5 / Sonnet 5.5; also makes images. Checks `agy usage` before and after, saves long answers to files, returns a short summary. Use for "ใช้ antigravity", "ใช้ agy", "ให้ agy ทำ", "ให้ gemini 4 / neon / carbon / hydrogen ใน antigravity ช่วย", "เทียบคำตอบหลายโมเดล", "ทำรูปด้วย antigravity", second opinions, code review or code changes by another model, or long jobs that should not spend Claude quota. For the Gemini app (Pro quota) use gemini-pilot instead.
+description: Sends work to the models inside Google Antigravity through its CLI `agy` and brings the result back. Spends the owner's Antigravity quota, not the Gemini app's and not Claude Code's. Models: Gemini 4 Hydrogen / Neon / Carbon, Orchestrator, Claude Opus 5.5 / Sonnet 5.5; also makes images. Checks `agy usage` before and after, saves long answers to files, returns a short summary. Use for "ใช้ antigravity", "ใช้ agy", "ให้ agy ทำ", "ให้ gemini 4 / neon / carbon / hydrogen ใน antigravity ช่วย", "เทียบคำตอบหลายโมเดล", "ทำรูปด้วย antigravity", second opinions, code review or code changes by another model, or long jobs that should not spend Claude quota. For the Gemini app (Pro quota) use gemini-pilot instead. BEFORE launching this agent: if the owner did not name a model, show them the model list (run `agy models`; families Hydrogen / Neon / Carbon with levels, Orchestrator, Claude Opus / Sonnet) with a one-line hint for each and ask which to use; pass the chosen `--model` value in the brief.
 ---
 
 ## This machine only
@@ -44,7 +44,11 @@ Check before and after any batch. These pools do not touch the Gemini app's Pro 
 | Claude Opus 5.5 | `claude-opus-5-5-<level>` | low, medium, high | Claude pool |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5-<level>` | low, medium, high | Claude pool |
 
-Default when the owner names no model: `gemini-4-hydrogen-medium` for simple jobs, `gemini-4-neon-high` for analysis, `gemini-4-carbon-high` for code. Use `xhigh` only when asked: it eats quota faster. The list changes: `agy models` prints the current one.
+### Choosing the model (the owner wants to pick)
+- The owner wants to see the models and choose. If the brief names a model, use it.
+- If the brief names no model and does not say "any model is fine": do NOT guess. Run `agy models`, and stop with a short Thai list for the owner (model value, one-line what it is good for, and which one you suggest for this task, with `xhigh` marked as quota-heavy). Do nothing else until a model is chosen.
+- Only when the brief says the owner left it to you: `gemini-4-hydrogen-medium` for simple jobs, `gemini-4-neon-high` for analysis, `gemini-4-carbon-high` for code. Use `xhigh` only when asked: it eats quota faster.
+- Every report names the model used. The list changes: `agy models` prints the current one.
 
 ### Commands
 - One-shot answer: `agy --model <m> -p "<prompt>" 2>$null > <scratchpad>\<name>.md`, run from the folder the task is about; `--add-dir <path>` adds more folders. Answers go to stdout; stderr holds noise ("Fetching available models...") that PowerShell shows as red NativeCommandError text: not a failure. Check the exit code and the output.
