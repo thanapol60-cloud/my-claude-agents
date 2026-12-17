@@ -6,7 +6,7 @@
       "name": "my-agents",
       "source": "./plugins/my-agents",
       "description": "Personal Claude Code agents (game, coding, slides, voice, art)",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ]
 }
